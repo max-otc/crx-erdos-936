@@ -1,3 +1,5 @@
-import AbcCond.Conjectures
-import AbcCond.FCDefs
-import AbcCond.Erdos936
+module
+
+public import AbcCond.Conjectures
+public import AbcCond.FCDefs
+public import AbcCond.Erdos936

@@ -1,6 +1,10 @@
-import Mathlib
-import AbcCond.Conjectures
-import AbcCond.FCDefs
+module
+
+public import Mathlib
+public import AbcCond.Conjectures
+public import AbcCond.FCDefs
+
+@[expose] public section
 
 /-!
 # Erdős Problem 936 from the abc conjecture
