@@ -2,10 +2,10 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Erdos936.erdos_936.variants.two_pow_add_one_of_statement",
-    "Erdos936.erdos_936.variants.two_pow_sub_one_of_statement",
-    "Erdos936.erdos_936.variants.factorial_add_one_of_statement",
-    "Erdos936.erdos_936.variants.factorial_sub_one_of_statement"
+    "Erdos936.erdos_936.variants.two_pow_add_one_of_abc",
+    "Erdos936.erdos_936.variants.two_pow_sub_one_of_abc",
+    "Erdos936.erdos_936.variants.factorial_add_one_of_abc",
+    "Erdos936.erdos_936.variants.factorial_sub_one_of_abc"
   ],
   "permitted_axioms": [
     "propext",

@@ -244,24 +244,4 @@ theorem erdos_936_factorial_sub_one_of_abc (h : MasserOesterle) : FC_factorial_s
   rw [pow16_cube] at hlt
   linarith
 
-/-- Unconditional form from the released explicit abc statement. -/
-theorem erdos_936_two_pow_add_one : FC_two_pow_add_one :=
-  erdos_936_two_pow_add_one_of_abc
-    (AbcCond.masserOesterle_of_statement AbcInequalityRationals.statement)
-
-/-- Unconditional form from the released explicit abc statement. -/
-theorem erdos_936_two_pow_sub_one : FC_two_pow_sub_one :=
-  erdos_936_two_pow_sub_one_of_abc
-    (AbcCond.masserOesterle_of_statement AbcInequalityRationals.statement)
-
-/-- Unconditional form from the released explicit abc statement. -/
-theorem erdos_936_factorial_add_one : FC_factorial_add_one :=
-  erdos_936_factorial_add_one_of_abc
-    (AbcCond.masserOesterle_of_statement AbcInequalityRationals.statement)
-
-/-- Unconditional form from the released explicit abc statement. -/
-theorem erdos_936_factorial_sub_one : FC_factorial_sub_one :=
-  erdos_936_factorial_sub_one_of_abc
-    (AbcCond.masserOesterle_of_statement AbcInequalityRationals.statement)
-
 end AbcCond.Erdos936

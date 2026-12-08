@@ -1,15 +1,13 @@
-# Erdős Problem #936, four variants, from the abc conjecture (formalisation of known results)
+# Erdős Problem #936 (four variants) from the abc conjecture: Palomar snapshot
 
-**Credit.** senamakel published Lean proofs of these four implications first (`senamakel/conjectures-lean`, `Implications/ABC/Erdos936.lean`, 26 November 2026). The results are due to the CrowdMath project (arXiv:2005.07321, 2020) for 2^n ± 1 and to Cushing and Pascoe (arXiv:1611.01192, 2016) for n! ± 1. A Lean bridge from Alpöge's abc statement to the formal-conjectures abc is in `riccardobrasca/statements_12_07`. This repository is an independent formalisation.
+This branch is the snapshot submitted to the Palomar registry. The `main` branch holds the full release.
 
-**Statements.** The four variants of Erdős Problem #936 (2^n + 1, 2^n − 1, n! + 1 and n! − 1 are powerful for only finitely many n), copied verbatim from formal-conjectures (`ErdosProblems/936.lean`).
+**Result.** `Challenge.lean` states, and `Solution.lean` proves, that the abc conjecture in the form of formal-conjectures `ABC.abc` implies the four variants of Erdős Problem 936 in formal-conjectures (`Erdos936.erdos_936.variants.two_pow_add_one`, `two_pow_sub_one`, `factorial_add_one`, `factorial_sub_one`, commit 599cfdf): each of 2^n + 1, 2^n − 1, n! + 1 and n! − 1 is powerful for only finitely many n. Axioms: propext, Classical.choice, Quot.sound.
 
-**Hypothesis.** The abc conjecture in the Masser–Oesterlé form (`MasserOesterle`, `AbcCond/Conjectures.lean`). `masserOesterle_of_statement` derives it from `AbcInequalityRationals.Statement`, released by L. Alpöge on 7 December 2026 (`Alpoge/`, copied byte for byte; its proof is not yet released).
-
-**Theorems** (`AbcCond/Erdos936.lean`): `erdos_936_two_pow_add_one_of_abc`, `erdos_936_two_pow_sub_one_of_abc`, `erdos_936_factorial_add_one_of_abc`, `erdos_936_factorial_sub_one_of_abc` (each `MasserOesterle → …`; axioms propext, Classical.choice, Quot.sound), and the same four without `_of_abc` from Alpöge's statement (also `sorryAx` until his proof is released).
+**Proof.** abc applied to (1, 2^n, 2^n + 1), (1, 2^n − 1, 2^n), (1, n!, n! + 1) and (1, n! − 1, n!): a powerful m has rad(m) ≤ m^(1/2), while rad(2^n) ≤ 2 and rad(n!) ≤ 4^n. The implications are due to P. A. CrowdMath (arXiv:2005.07321) for 2^n ± 1 and Cushing and Pascoe (arXiv:1611.01192) for n! ± 1. `AbcCond.masserOesterle_of_abcFinite` passes from `ABC.abc` to its constant form.
 
 **Build.** Lean v4.37.0-rc1, Mathlib `31ce06ea`: `lake exe cache get && lake build`.
 
-**License.** Apache-2.0 for `AbcCond/`. The files in `Alpoge/` belong to their author (`Alpoge/SOURCE.md`).
+**License.** Apache-2.0 for the whole snapshot (`LICENSE`). Definitions and statements copied from formal-conjectures (Google DeepMind) are under its Apache-2.0 licence, as noted in each file.
 
 Max Guillabert (CRX), 8 December 2026.
