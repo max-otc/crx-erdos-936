@@ -8,9 +8,9 @@ Lean-checked proof, conditional on abc, published 8 Dec 2026 (https://github.com
 
 **Proof.** abc applied to (1, 2^n, 2^n + 1), (2^n − 1, 1, 2^n), (1, n!, n! + 1) and (n! − 1, 1, n!): a powerful m has rad(m) ≤ m^(1/2), while rad(2^n) ≤ 2 and rad(n!) ≤ 4^n. `Derivations.lean` holds the derivation from the constant form of abc. The abc input is `OAI.NumberTheory.ABC.abc.variants.lt_constant_mul` from openai/math (https://github.com/openai/math, commit 0a7d702).
 
-**OAI/.** The import closure of `OAI.NumberTheory.ABC.Main` (505 files), copied verbatim from `lean/` of openai/math at commit 0a7d702, under its Apache-2.0 licence (`OAI/LICENSE`). `OAI/SHA256SUMS` lists the files.
+**OAI/.** The import closure of `OAI.NumberTheory.ABC.Main` (507 files), copied from `lean/` of openai/math at commit 0a7d702 with the changes listed in `OAI/PATCHES.md`, under its Apache-2.0 licence (`OAI/LICENSE`). `OAI/SHA256SUMS` lists the files.
 
-**Build.** Lean v4.34.1, Mathlib `d13f23b7`: `lake exe cache get && lake build`.
+**Build.** Lean v4.35.0-rc2, Mathlib `065356127b1d`: `lake exe cache get && lake build`. `OAI/PATCHES.md` lists the changes to the openai/math files for this toolchain.
 
 **History.** Branch `main` (8 December 2026) and branch `palomar` (commit 5eb0af3) prove the same statements from the abc conjecture as a hypothesis.
 
