@@ -4,6 +4,14 @@ Lean-checked proof, conditional on abc, published 8 Dec 2026 (https://github.com
 
 **Current version.** Branch `palomar-v2`, commit b31db27 (https://github.com/max-otc/crx-erdos-936/tree/b31db27810d02a6c4eced9b6f61cfb7881994dd3): the four formal-conjectures statements with no hypothesis. The abc input is `OAI.NumberTheory.ABC.abc.variants.lt_constant_mul` from openai/math (commit 0a7d702). Lean v4.34.1, Mathlib `d13f23b7`.
 
+**Palomar submission.** Commit `bc8f84e` ports b31db27 to Lean v4.35.0-rc2 and Mathlib `0653561`. Its `OAI/` holds the import closure of `OAI.NumberTheory.ABC.Main` copied from `lean/` of openai/math commit 0a7d702, with toolchain edits only, listed in `OAI/PATCHES.md`; no statement changes:
+- `NumberTheory/Transcendence/Arith/Place/Defs.lean`, lines 86 and 90: `AddMonoid.fg_of_addGroup_fg` (removed from Mathlib) becomes `AddGroup.fg_iff_addMonoid_fg.mp inferInstance`.
+- `NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean`, line 31: destructures `Submonoid.FG` through `Submonoid.isMulFG_iff.mp hP`.
+- `NumberTheory/Transcendence/Arith/Place/Value.lean`, line 62: `simp [WithZero.exp]` becomes `simp`, since `WithZero.log_exp` is now a simp lemma.
+- `NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean`, lines 110 and 138: builds and destructures `Submonoid.FG` through `Submonoid.isMulFG_iff`.
+
+The `Solution.lean` comment on that commit says the `OAI/` files are copied verbatim; the list above is the exact change set.
+
 **Credit.** senamakel published Lean proofs of these four implications first (`senamakel/conjectures-lean`, `Implications/ABC/Erdos936.lean`, 26 November 2026). The results are due to the CrowdMath project (arXiv:2005.07321, 2020) for 2^n ± 1 and to Cushing and Pascoe (arXiv:1611.01192, 2016) for n! ± 1. A Lean bridge from Alpöge's abc statement to the formal-conjectures abc is in `riccardobrasca/statements_12_07`. This repository is an independent formalisation.
 
 ## Version 1 (this branch, 8 December 2026)
